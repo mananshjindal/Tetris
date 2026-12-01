@@ -18,7 +18,8 @@ public class Block {
         int margin = 2;
         // set fill color
         gc.setFill(c);
+
         // color in the block
-        gc.fillRect(x + margin, y + margin, SIZE - (margin *2), SIZE - (margin * 2));
+        gc.fillRect(x + margin, y + margin, SIZE - (margin * 2), SIZE - (margin * 2));
     }
 }
