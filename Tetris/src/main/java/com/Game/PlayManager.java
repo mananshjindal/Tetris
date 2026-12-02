@@ -3,9 +3,19 @@ package com.Game;
 import java.util.ArrayList;
 import java.util.Random;
 
-import com.Mino.*;
+import com.Mino.Block;
+import com.Mino.LeftL;
+import com.Mino.Line;
+import com.Mino.RightL;
+import com.Mino.S;
+import com.Mino.Square;
+import com.Mino.SuperMino;
+import com.Mino.T;
+import com.Mino.Z;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 
 public class PlayManager {
     // play area
@@ -27,7 +37,7 @@ public class PlayManager {
 
     // game functions
     public static int dropInterval = 60; 
-    boolean gameOver = false, placeHelf = false;
+    boolean gameOver = false, pieceHeld = false;
     public static int holdPerDrop = 0;
     Random rand = new Random(System.currentTimeMillis());
 
@@ -109,7 +119,119 @@ public class PlayManager {
 
     }
 
+    // easy color handler for draw
+    public void setColor(GraphicsContext gc, Color c){
+        gc.setStroke(c);
+        gc.setFill(c);
+    }
+
     public void draw(GraphicsContext gc){
-        
+        // coordinate handlers for easy use later
+        int x, y;
+        // if game is not started
+        if(rand.nextInt() == 1){// TODO: replace with game started bool
+            gc.setFont(new Font("Times New Roman", 30));
+            
+            // draw blank board
+            x = leftX; y = topY;
+            setColor(gc, Color.WHITE);
+            gc.strokeRect(x-4, y-4, WIDTH+8, HEIGHT+8);
+
+            // start game text
+            x += 10;
+            y += 200;
+            setColor(gc, Color.YELLOW);
+            gc.fillText("PRESS ENTER TO START", x, y); 
+
+            drawControls(gc);
+        }
+        else{
+            // draw game areas
+            drawControls(gc);
+            drawPlayArea(gc);
+            drawNext(gc);
+            drawHeld(gc);
+            drawScore(gc);
+
+            // draw pieces
+            if(currentMino != null){
+                currentMino.draw(gc);
+            }
+            nextMino.draw(gc);
+            if(pieceHeld){
+                holdMino.draw(gc);
+            }
+
+            for(int i = 0; i < staticBlocks.size(); i++){
+                staticBlocks.get(i).draw(gc);
+            }
+
+            
+            // TODO: make a pause and game over screen
+        }
+    }
+
+    // helper to draw control panel
+    private void drawControls(GraphicsContext gc){
+        int x, y;
+        // build controls panel
+        setColor(gc, Color.WHITE);
+        x = leftX - 350;
+        y = topY + 70;
+        gc.strokeRect(x, y, 325, 460);
+
+        // text in controlls panel
+        x += 75; y += 50;
+        gc.fillText("CONTROLS", x, y);
+        x-=65; y+=50;
+        gc.fillText("UP: ROTATE PIECE", x, y);
+        y+=50;
+        gc.fillText("RIGHT: MOVE RIGHT", x, y);
+        y+=50;
+        gc.fillText("LEFT: MOVE Left", x, y);
+        y+=50;
+        gc.fillText("DOWN: MOVE DOWN", x, y);
+        y+=50;
+        gc.fillText("SPACE: MOVE TO ", x, y);
+        y+=35;
+        gc.fillText("BOTTOM", x, y);
+        y+=50;
+        gc.fillText("C: HOLD PIECE", x, y);
+        y+=50;
+        gc.fillText("ESCAPE: PAUSE", x, y);
+    }
+
+    // helper to draw play area
+    private void drawPlayArea(GraphicsContext gc){
+        int x, y;
+
+        x = leftX-4; y = topY-4;
+        setColor(gc, Color.WHITE);
+        gc.strokeRect(x, y, WIDTH+8, HEIGHT+8);
+
+        // draw grid area
+        gc.setLineWidth(0.5);
+        // for loop to go through the entire play area
+        for(int i = leftX; i < rightX-2; i += Block.SIZE){
+            for(int j = topY; j < bottomY+-2; j += Block.SIZE){
+                gc.strokeRect(i, j, Block.SIZE, Block.SIZE);
+            }
+        }
+
+    }
+
+    // helper to draw Score
+    private void drawScore(GraphicsContext gc){
+
+    }
+
+    // helper to draw next piece
+    private void drawNext(GraphicsContext gc){
+
+    }
+
+    // helper to draw help piece
+    private void drawHeld(GraphicsContext gc){
+
     }
 }
