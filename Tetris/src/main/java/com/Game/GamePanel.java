@@ -12,14 +12,14 @@ public class GamePanel extends Canvas {
     final int FPS = 60;
     GraphicsContext gc;
     AnimationTimer gameLoop;
-    // TODO: make a static play manager
+    PlayManager pm;
 
     public GamePanel() {
         // set canvas size
         super(WIDTH, HEIGHT);
         gc = getGraphicsContext2D();
 
-        // TODO: initialize a play manager
+        pm = new PlayManager();
     }
 
     public void launchGame() {
@@ -67,7 +67,7 @@ public class GamePanel extends Canvas {
     }
 
     private void update() {
-        // TODO: call playmanager update so long as game is not paused or over
+        pm.update();
     }
 
     private void draw() {
@@ -75,7 +75,7 @@ public class GamePanel extends Canvas {
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, WIDTH, HEIGHT);
 
-        // TODO: call playmanagers draw function to paint the screen
+        pm.draw(gc);
     }
 
 }
