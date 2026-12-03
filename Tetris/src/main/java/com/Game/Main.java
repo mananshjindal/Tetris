@@ -17,12 +17,12 @@ public class Main extends Application {
         Scene scene = new Scene(new Group(gp), GamePanel.WIDTH, GamePanel.HEIGHT);
         stage.setScene(scene);
 
-        // TODO: add keyhandler to scene
-        // scene.setOnKeyPressed(new Keyhandler());
+        // TODO: add keyhandler to stage
+        // stage.setOnKeyPressed(new Keyhandler());
 
         // makes it so window title is tetris
         stage.setTitle("Tetris");
-        stage.setResizable(false);
+        stage.setResizable(true);
         // makes sure the window is centered
         stage.centerOnScreen();
 

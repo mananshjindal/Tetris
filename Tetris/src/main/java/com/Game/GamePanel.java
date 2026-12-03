@@ -57,7 +57,7 @@ public class GamePanel extends Canvas {
                     updated = true;
                 }
                 if (updated) {
-                    draw();
+                    render();
                 }
 
             }
@@ -70,12 +70,46 @@ public class GamePanel extends Canvas {
         pm.update();
     }
 
-    private void draw() {
+    /** 
+     * Making everything resizable
+     */
+    @Override 
+    public boolean isResizable(){
+        return true;
+    }
+
+    public void render(){
+        gc = getGraphicsContext2D();
+
+        // clear the actual window area
+        gc.clearRect(0, 0, getWidth(), getHeight());
+        // save the unscalled state
+        gc.save();
+
+        // calculate uniform scale to actual window size
+        double scaleX = getWidth() / WIDTH;
+        double scaleY = getHeight() / HEIGHT;
+        double scale = Math.min(scaleX, scaleY);
+
+        // center the canvas on the screen
+        double offsetX = (getWidth() - (WIDTH * scale)) / 2;
+        double offsetY = (getHeight() - (HEIGHT * scale)) / 2;
+
+        gc.translate(offsetX, offsetY);
+        gc.scale(scale, scale);
+
+        // draw the frame
+        draw(gc);
+
+        // restore the scale for next frame
+        gc.restore();
+    }
+
+    private void draw(GraphicsContext gc) {
         // fully clears the canvas
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, WIDTH, HEIGHT);
 
         pm.draw(gc);
     }
-
 }

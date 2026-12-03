@@ -12,7 +12,7 @@ import javafx.scene.paint.Color;
 public class T extends SuperMino {
 
     public T() {
-        create(Color.LAVENDER);
+        create(Color.VIOLET);
     }
 
     /**
