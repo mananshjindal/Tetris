@@ -32,12 +32,12 @@ public class Square extends SuperMino{
         b[1].y = b[0].y - Block.SIZE;
 
         // places b[2] above and to the left of b[0]
-        b[2].x = b[0].x - Block.SIZE;
+        b[2].x = b[0].x + Block.SIZE;
         b[2].y = b[0].y - Block.SIZE;
 
         // places b[3] to the left of b[0]
-        b[3].x = b[0].x - Block.SIZE;
-        b[3].y = b[2].y;
+        b[3].x = b[0].x + Block.SIZE;
+        b[3].y = b[0].y;
     }
 
     // builds rotation state 1 of 4
@@ -54,12 +54,12 @@ public class Square extends SuperMino{
         tempB[1].y = b[0].y - Block.SIZE;
         
         // tempB[2] goes above and to the left of pivot
-        tempB[2].x = b[0].x - Block.SIZE;
+        tempB[2].x = b[0].x + Block.SIZE;
         tempB[2].y = b[0].y - Block.SIZE;
         
         // tempB[3] goes to the left of pivot
-        tempB[3].x = b[2].x - Block.SIZE;
-        tempB[3].y = b[2].y;
+        tempB[3].x = b[0].x + Block.SIZE;
+        tempB[3].y = b[0].y;
 
         // check for collisions, if there arent any copy tempB into b and set direction
         updateXY(1);
@@ -71,6 +71,7 @@ public class Square extends SuperMino{
         // ◻ ◻ 
 
         // keeps the pivot point the same
+        // keeps the pivot point the same
         tempB[0].x = b[0].x;
         tempB[0].y = b[0].y;
 
@@ -79,12 +80,12 @@ public class Square extends SuperMino{
         tempB[1].y = b[0].y - Block.SIZE;
         
         // tempB[2] goes above and to the left of pivot
-        tempB[2].x = b[0].x - Block.SIZE;
+        tempB[2].x = b[0].x + Block.SIZE;
         tempB[2].y = b[0].y - Block.SIZE;
         
         // tempB[3] goes to the left of pivot
-        tempB[3].x = b[2].x - Block.SIZE;
-        tempB[3].y = b[2].y;
+        tempB[3].x = b[0].x + Block.SIZE;
+        tempB[3].y = b[0].y;
 
         // check for collisions, if there arent any copy tempB into b and set direction
         updateXY(2);
@@ -96,6 +97,7 @@ public class Square extends SuperMino{
         // ◻ ◻ 
 
         // keeps the pivot point the same
+        // keeps the pivot point the same
         tempB[0].x = b[0].x;
         tempB[0].y = b[0].y;
 
@@ -104,12 +106,12 @@ public class Square extends SuperMino{
         tempB[1].y = b[0].y - Block.SIZE;
         
         // tempB[2] goes above and to the left of pivot
-        tempB[2].x = b[0].x - Block.SIZE;
+        tempB[2].x = b[0].x + Block.SIZE;
         tempB[2].y = b[0].y - Block.SIZE;
         
         // tempB[3] goes to the left of pivot
-        tempB[3].x = b[2].x - Block.SIZE;
-        tempB[3].y = b[2].y;
+        tempB[3].x = b[0].x + Block.SIZE;
+        tempB[3].y = b[0].y;
 
         // check for collisions, if there arent any copy tempB into b and set direction
         updateXY(3);
@@ -129,12 +131,12 @@ public class Square extends SuperMino{
         tempB[1].y = b[0].y - Block.SIZE;
         
         // tempB[2] goes above and to the left of pivot
-        tempB[2].x = b[0].x - Block.SIZE;
+        tempB[2].x = b[0].x + Block.SIZE;
         tempB[2].y = b[0].y - Block.SIZE;
         
         // tempB[3] goes to the left of pivot
-        tempB[3].x = b[2].x - Block.SIZE;
-        tempB[3].y = b[2].y;
+        tempB[3].x = b[0].x + Block.SIZE;
+        tempB[3].y = b[0].y;
 
         // check for collisions, if there arent any copy tempB into b and set direction
         updateXY(2);

@@ -2,8 +2,8 @@ package com.Mino;
 
 import javafx.scene.paint.Color;
 
-// ◻
-// ◻
+//    ◻
+//    ◻
 // ◻ ◻
 
 /**
@@ -13,7 +13,7 @@ import javafx.scene.paint.Color;
  */
 public class LeftL extends SuperMino{
     public LeftL(){
-        create(Color.BLUE);
+        create(Color.SKYBLUE);
     }
 
     /**

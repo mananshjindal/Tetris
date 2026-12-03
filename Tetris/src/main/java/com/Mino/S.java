@@ -12,7 +12,7 @@ import javafx.scene.paint.Color;
 public class S extends SuperMino {
 
     public S() {
-        create(Color.RED);
+        create(Color.SALMON);
     }
 
     /**

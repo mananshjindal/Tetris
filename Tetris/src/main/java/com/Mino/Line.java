@@ -13,7 +13,7 @@ import javafx.scene.paint.Color;
  */
 public class Line extends SuperMino{
     public Line(){
-        create(Color.TEAL);
+        create(Color.CYAN);
     }
 
     /**

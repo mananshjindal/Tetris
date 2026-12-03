@@ -5,9 +5,11 @@ import java.util.Random;
 
 import com.Mino.*;
 
+import javafx.geometry.Bounds;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 
 public class PlayManager {
     // play area
@@ -48,22 +50,20 @@ public class PlayManager {
         
         nextMinoX = rightX + 175;
         nextMinoY = topY + 315;
-        nextMino2Y = nextMinoY + 140;
+        nextMino2Y = nextMinoY + 160;
 
         holdMinoX = rightX + 195;
         holdMinoY = topY + 85;
 
 
         // set starting minos
-        // currentMino = pickMino();
-        currentMino = new Line();
+        currentMino = pickMino();
         currentMino.setXY(minoStartX, minoStartY);  
         
-        // nextMino = pickMino();
-        nextMino = new Line();
+        nextMino = pickMino();
         nextMino.setXY(nextMinoX, nextMinoY);
         
-        nextMino2 = new Line();
+        nextMino2 = pickMino();
         nextMino2.setXY(nextMinoX, nextMino2Y);
 
         // holdMino = pickMino();
@@ -160,6 +160,22 @@ public class PlayManager {
             drawPlayArea(gc);
             drawNext(gc);
             drawHeld(gc);
+            // TODO: Enable pause screen once pause variable exists
+            /*
+            if(paused){
+                Text paused = new Text("GAME PAUSED");
+                paused.setFont(new Font("Times New Roman", 30));
+
+                x = leftX + (WIDTH / 2) - 100;
+                y = topY + (HEIGHT / 2) + 10;
+                setColor(gc, Color.BLACK);
+                gc.fillRect(x-5, y -25, paused.getLayoutBounds().getWidth()+10, paused.getLayoutBounds().getHeight());
+
+                setColor(gc, Color.YELLOW);
+                gc.fillText("GAME PAUSED", x, y);
+                gc.strokeText("GAME PAUSED", x, y);
+            } 
+            */
 
             // draw pieces
             if(currentMino != null){
@@ -175,8 +191,20 @@ public class PlayManager {
                 staticBlocks.get(i).draw(gc);
             }
 
-            
-            // TODO: make a pause and game over screen
+            // game over screen
+            if(gameOver){
+                Text gOver = new Text("GAME OVER");
+                gOver.setFont(new Font("Times New Roman", 30));
+
+                x = leftX + (WIDTH / 2) - 100;
+                y = topY + (HEIGHT / 2) + 10;
+                setColor(gc, Color.BLACK);
+                gc.fillRect(x-5, y -25, gOver.getLayoutBounds().getWidth()+10, gOver.getLayoutBounds().getHeight());
+
+                setColor(gc, Color.YELLOW);
+                gc.fillText("GAME OVER", x, y);
+                gc.strokeText("GAME OVER", x, y);
+            }
         }
     }
 
@@ -221,8 +249,7 @@ public class PlayManager {
 
         // draw grid area
         gc.setLineWidth(0.5);
-        // maybe change grid color to grey??
-
+        setColor(gc, Color.LIGHTGRAY);
         // for loop to go through the entire play area
         for(int i = leftX; i < rightX-2; i += Block.SIZE){
             for(int j = topY; j < bottomY+-2; j += Block.SIZE){
@@ -270,7 +297,7 @@ public class PlayManager {
         gc.fillText("NEXT", x, y);
 }
 
-    // helper to draw help piece
+    // helper to draw held piece
     private void drawHeld(GraphicsContext gc){
         int x, y;
         x = rightX + 50;

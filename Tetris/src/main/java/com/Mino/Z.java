@@ -12,7 +12,7 @@ import javafx.scene.paint.Color;
  */
 public class Z extends SuperMino{
     public Z(){
-        create(Color.GREEN);
+        create(Color.LIGHTGREEN);
     }
 
     /**
