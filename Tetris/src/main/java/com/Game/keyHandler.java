@@ -6,24 +6,24 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.Scene;
 
+public class KeyHandler implements EventHandler<KeyEvent>{
 
-
-public class keyHandler{
-    /**
-     * stores which key is currently pressed
-     */
-    static HashSet<String> currentlyActiveKeys = new HashSet<>();
-
-     /**
-     * adds what is being pressed to currentlyActiveKeys
-     */
-    private static void activeKeyUpdate(Scene scene){
-      scene.setOnKeyPressed(event -> {
-            String codeString = event.getCode().toString();
-        currentlyActiveKeys.add(codeString);
-      });
-      scene.setOnKeyReleased(event ->
-            currentlyActiveKeys.remove(event.getCode().toString())
-        );
+    String keyPressed = "";
+    @Override 
+    public void handle(KeyEvent event){
+        if(event.getCode() == KeyCode.LEFT){
+            keyPressed = "LEFT";
+        } else if(event.getCode() == KeyCode.RIGHT){
+            keyPressed = "RIGHT";
+        } else if(event.getCode() == KeyCode.DOWN){
+            keyPressed = "DOWN";
+        } else if(event.getCode() == KeyCode.UP){
+            keyPressed = "UP";
+        } else if(event.getCode() == KeyCode.SPACE){
+            keyPressed = "SPACE";
+        }
+        else{
+            keyPressed = "";
+        }
     }
 }
