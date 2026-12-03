@@ -216,7 +216,6 @@ public class SuperMino {
         // TODO: make rotation code
         // refresh collision tags before moving piece
         checkMovementCollision();
-
         // LEFT- move all blocks one space to the left
         // TODO: make block movement code
         // RIGHT- move all blocks one space to the right

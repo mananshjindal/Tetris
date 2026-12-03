@@ -7,22 +7,43 @@ import javafx.scene.input.KeyEvent;
 public class KeyHandler implements EventHandler<KeyEvent>{
 
     public String keyPressed = "";
-    
+    public boolean leftPressed = false, rightPressed = false, upPressed = false, downPressed = false;
+    public boolean spacePressed = false, cPressed = false, pausePressed = false;
+
     @Override 
     public void handle(KeyEvent event){
         if(event.getCode() == KeyCode.LEFT){
             keyPressed = "LEFT";
+            leftPressed = true;
         } else if(event.getCode() == KeyCode.RIGHT){
             keyPressed = "RIGHT";
+            rightPressed = true;
         } else if(event.getCode() == KeyCode.DOWN){
             keyPressed = "DOWN";
+            downPressed = true;
         } else if(event.getCode() == KeyCode.UP){
             keyPressed = "UP";
+            upPressed = true;
         } else if(event.getCode() == KeyCode.SPACE){
             keyPressed = "SPACE";
+            spacePressed = true;
+        }else if(event.getCode() == KeyCode.ESCAPE){
+            keyPressed = "ESCAPE";
+            pausePressed = true;
+        }
+        else if(event.getCode() == KeyCode.C){
+            keyPressed = "C";
+            cPressed = true;
         }
         else{
             keyPressed = "";
+            leftPressed = false;
+            rightPressed = false; 
+            upPressed = false ;
+            downPressed = false;
+            spacePressed = false; 
+            cPressed = false; 
+            pausePressed = false;
         }
     }
 }
