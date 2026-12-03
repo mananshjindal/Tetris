@@ -6,7 +6,7 @@ import javafx.scene.input.KeyEvent;
 
 public class KeyHandler implements EventHandler<KeyEvent>{
 
-    public String keyPressed = "";
+    public static String keyPressed = "";
     public boolean leftPressed = false, rightPressed = false, upPressed = false, downPressed = false;
     public boolean spacePressed = false, cPressed = false, pausePressed = false;
 

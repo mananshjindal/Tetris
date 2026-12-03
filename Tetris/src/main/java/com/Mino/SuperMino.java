@@ -2,6 +2,7 @@ package com.Mino;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import com.Game.KeyHandler;
 
 public class SuperMino {
 
@@ -211,11 +212,32 @@ public class SuperMino {
             deactivating();
         }
 
+    
+        checkMovementCollision(); // initial check for collisions before moving piece
+        if(leftCollision && KeyHandler.keyPressed == "LEFT" ){
+            b[0].x -= Block.SIZE;
+            b[1].x -= Block.SIZE;
+            b[2].x -= Block.SIZE;
+            b[3].x -= Block.SIZE;
+
+        }
+        else if(rightCollision && KeyHandler.keyPressed == "RIGHT" ){
+            b[0].x += Block.SIZE;
+            b[1].x += Block.SIZE;
+            b[2].x += Block.SIZE;
+            b[3].x += Block.SIZE;
+        }
+        else if(bottomCollision && KeyHandler.keyPressed == "DOWN" ){
+            b[0].y += Block.SIZE;
+            b[1].y += Block.SIZE;
+            b[2].y += Block.SIZE;
+            b[3].y += Block.SIZE;
+        }
+        else if()
         // move the tetronimo
         // UP- rotate the piece clockwise
         // TODO: make rotation code
         // refresh collision tags before moving piece
-        checkMovementCollision();
         // LEFT- move all blocks one space to the left
         // TODO: make block movement code
         // RIGHT- move all blocks one space to the right
