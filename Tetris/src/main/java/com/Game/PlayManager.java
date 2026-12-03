@@ -3,15 +3,7 @@ package com.Game;
 import java.util.ArrayList;
 import java.util.Random;
 
-import com.Mino.Block;
-import com.Mino.LeftL;
-import com.Mino.Line;
-import com.Mino.RightL;
-import com.Mino.S;
-import com.Mino.Square;
-import com.Mino.SuperMino;
-import com.Mino.T;
-import com.Mino.Z;
+import com.Mino.*;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
@@ -26,9 +18,9 @@ public class PlayManager {
     SuperMino currentMino;
     int minoStartX;
     int minoStartY;
-    SuperMino nextMino;
+    SuperMino nextMino, nextMino2;
     int nextMinoX;
-    int nextMinoY;
+    int nextMinoY, nextMino2Y;
     SuperMino holdMino;
     int holdMinoX;
     int holdMinoY;
@@ -53,16 +45,29 @@ public class PlayManager {
 
         minoStartX = leftX + (WIDTH /2) - Block.SIZE;
         minoStartY = topY + Block.SIZE;
-        // TODO: set starting coordinates for next mino and hold mino once their location is made
+        
+        nextMinoX = rightX + 175;
+        nextMinoY = topY + 315;
+        nextMino2Y = nextMinoY + 140;
+
+        holdMinoX = rightX + 195;
+        holdMinoY = topY + 85;
+
 
         // set starting minos
-        currentMino = pickMino();
+        // currentMino = pickMino();
+        currentMino = new Line();
         currentMino.setXY(minoStartX, minoStartY);  
         
-        nextMino = pickMino();
+        // nextMino = pickMino();
+        nextMino = new Line();
         nextMino.setXY(nextMinoX, nextMinoY);
+        
+        nextMino2 = new Line();
+        nextMino2.setXY(nextMinoX, nextMino2Y);
 
-        holdMino = pickMino();
+        // holdMino = pickMino();
+        holdMino = new Line();
         holdMino.setXY(holdMinoX, holdMinoY);
 
     }
@@ -105,8 +110,10 @@ public class PlayManager {
             currentMino.deactivating = false;
             currentMino = nextMino;
             currentMino.setXY(minoStartX, minoStartY);
-            nextMino = pickMino();
+            nextMino = nextMino2;
             nextMino.setXY(nextMinoX, nextMinoY);
+            nextMino2 = pickMino();
+            nextMino2.setXY(nextMinoX, nextMino2Y);
 
             checkLineClear();
         }
@@ -128,9 +135,10 @@ public class PlayManager {
     public void draw(GraphicsContext gc){
         // coordinate handlers for easy use later
         int x, y;
+        gc.setFont(new Font("Times New Roman", 30));
+        gc.setLineWidth(1);
         // if game is not started
-        if(rand.nextInt() == 1){// TODO: replace with game started bool
-            gc.setFont(new Font("Times New Roman", 30));
+        if(false){// TODO: replace with game started bool
             
             // draw blank board
             x = leftX; y = topY;
@@ -148,16 +156,17 @@ public class PlayManager {
         else{
             // draw game areas
             drawControls(gc);
+            drawScore(gc);
             drawPlayArea(gc);
             drawNext(gc);
             drawHeld(gc);
-            drawScore(gc);
 
             // draw pieces
             if(currentMino != null){
                 currentMino.draw(gc);
             }
             nextMino.draw(gc);
+            nextMino2.draw(gc);
             if(pieceHeld){
                 holdMino.draw(gc);
             }
@@ -176,12 +185,13 @@ public class PlayManager {
         int x, y;
         // build controls panel
         setColor(gc, Color.WHITE);
+        gc.setLineWidth(1);
         x = leftX - 350;
-        y = topY + 70;
-        gc.strokeRect(x, y, 325, 460);
+        y = topY + 160;
+        gc.strokeRect(x, y, 325, 440);
 
         // text in controlls panel
-        x += 75; y += 50;
+        x += 75; y += 35;
         gc.fillText("CONTROLS", x, y);
         x-=65; y+=50;
         gc.fillText("UP: ROTATE PIECE", x, y);
@@ -211,27 +221,66 @@ public class PlayManager {
 
         // draw grid area
         gc.setLineWidth(0.5);
+        // maybe change grid color to grey??
+
         // for loop to go through the entire play area
         for(int i = leftX; i < rightX-2; i += Block.SIZE){
             for(int j = topY; j < bottomY+-2; j += Block.SIZE){
                 gc.strokeRect(i, j, Block.SIZE, Block.SIZE);
             }
         }
+        
+        gc.setLineWidth(1);
 
     }
 
     // helper to draw Score
     private void drawScore(GraphicsContext gc){
+        int x, y;
+        x = leftX - 350;
+        y = topY;
+        setColor(gc, Color.WHITE);
+        gc.setLineWidth(1);
+        gc.strokeRect(x, y, 325, 160);
 
+        x += 100;
+        y += 40;
+
+        gc.fillText("SCORE: " + score, x, y);
+
+        y+= 50;
+        gc.fillText("LINES: " + lines, x, y);
+
+        y+=50;
+        gc.fillText("LEVEL: " + level, x, y);
     }
 
     // helper to draw next piece
     private void drawNext(GraphicsContext gc){
+        int x,y;
+        x = rightX + 50;
+        y = topY + 210;
+        setColor(gc, Color.WHITE);
+        gc.setLineWidth(1);
 
-    }
+        gc.strokeRect(x, y, 300, 400);
+
+        y += 40;
+        x += 100;
+        gc.fillText("NEXT", x, y);
+}
 
     // helper to draw help piece
     private void drawHeld(GraphicsContext gc){
+        int x, y;
+        x = rightX + 50;
+        y = topY;
+        setColor(gc, Color.WHITE);
+        gc.setLineWidth(1);
+        gc.strokeRect(x, y, 300, 200);
 
+        y += 40;
+        x += 100;
+        gc.fillText("HOLD", x, y);
     }
 }
