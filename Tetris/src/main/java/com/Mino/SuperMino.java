@@ -1,10 +1,10 @@
 package com.Mino;
 
+import com.Game.KeyHandler;
 import com.Game.PlayManager;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
-import com.Game.KeyHandler;
 
 public class SuperMino {
 
@@ -241,7 +241,6 @@ public class SuperMino {
             b[2].y += Block.SIZE;
             b[3].y += Block.SIZE;
         }
-        else if()
         // move the tetronimo
         // UP- rotate the piece clockwise
         // TODO: make rotation code
