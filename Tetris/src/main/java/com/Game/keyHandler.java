@@ -28,12 +28,19 @@ public class KeyHandler implements EventHandler<KeyEvent>{
             keyPressed = "SPACE";
             spacePressed = true;
         }else if(event.getCode() == KeyCode.ESCAPE){
-            keyPressed = "ESCAPE";
-            pausePressed = true;
+            if(pausePressed){
+                pausePressed = false;
+            }
+            else if(!pausePressed){
+                pausePressed = true;
+            }
         }
         else if(event.getCode() == KeyCode.C){
             keyPressed = "C";
             cPressed = true;
+        }
+        else if(event.getCode() == KeyCode.ENTER){
+            gameStarted = true;
         }
         else{
             keyPressed = "";
@@ -43,7 +50,6 @@ public class KeyHandler implements EventHandler<KeyEvent>{
             downPressed = false;
             spacePressed = false; 
             cPressed = false; 
-            pausePressed = false;
         }
     }
 }

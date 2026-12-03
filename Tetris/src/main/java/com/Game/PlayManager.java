@@ -145,7 +145,7 @@ public class PlayManager {
         gc.setFont(new Font("Times New Roman", 30));
         gc.setLineWidth(1);
         // if game is not started
-        if(false){// TODO: replace with game started bool
+        if(!KeyHandler.gameStarted){
             
             // draw blank board
             x = leftX; y = topY;
@@ -159,6 +159,8 @@ public class PlayManager {
             gc.fillText("PRESS ENTER TO START", x, y); 
 
             drawControls(gc);
+            drawNext(gc);
+            drawHeld(gc);
         }
         else{
             // draw game areas
@@ -167,9 +169,8 @@ public class PlayManager {
             drawPlayArea(gc);
             drawNext(gc);
             drawHeld(gc);
-            // TODO: Enable pause screen once pause variable exists
-            /*
-            if(paused){
+            
+            if(KeyHandler.pausePressed){
                 Text paused = new Text("GAME PAUSED");
                 paused.setFont(new Font("Times New Roman", 30));
 
@@ -182,7 +183,7 @@ public class PlayManager {
                 gc.fillText("GAME PAUSED", x, y);
                 gc.strokeText("GAME PAUSED", x, y);
             } 
-            */
+            
 
             // draw pieces
             if(currentMino != null){
