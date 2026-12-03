@@ -1,5 +1,7 @@
 package com.Mino;
 
+import com.Game.PlayManager;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
@@ -96,21 +98,24 @@ public class SuperMino {
 
         // checks border collisions
         // left wall
-        for (int i = 0; i < b.length; i++) {
-            // TODO: make collision check with borders
-            // if(b[i].x + Block.SIZE == leftBorder.x)
+        for (Block b1 : b) {
+            if (b1.x + Block.SIZE == PlayManager.leftX) {
+                leftCollision = true;
+            }
         }
 
         // right wall
-        for (int i = 0; i < b.length; i++) {
-            // TODO: make collision check with borders
-            // if(b[i].x + Block.SIZE == rightBorder.x)
+        for (Block b1 : b) {
+            if (b1.x + Block.SIZE == PlayManager.rightX) {
+                rightCollision = true;
+            }
         }
 
         // floor
-        for (int i = 0; i < b.length; i++) {
-            // TODO: make collision check with borders
-            // if(b[i].x + Block.SIZE == bottomBorder.y)
+        for (Block b1 : b) {
+            if (b1.x + Block.SIZE == PlayManager.bottomY) {
+                bottomCollision = true;
+            }
         }
     }
 
@@ -129,21 +134,24 @@ public class SuperMino {
 
         // checks border collisions
         // left wall
-        for (int i = 0; i < tempB.length; i++) {
-            // TODO: make collision check with borders
-            // if(tempB[i].x + Block.SIZE == leftBorder.x)
+        for (Block b1 : tempB) {
+            if (b1.x - Block.SIZE <= PlayManager.leftX) {
+                leftCollision = true;
+            }
         }
 
         // right wall
-        for (int i = 0; i < tempB.length; i++) {
-            // TODO: make collision check with borders
-            // if(tempB[i].x + Block.SIZE == rightBorder.x)
+        for (Block b1 : tempB) {
+            if (b1.x + Block.SIZE >= PlayManager.rightX) {
+                rightCollision = true;
+            }
         }
 
         // floor
-        for (int i = 0; i < tempB.length; i++) {
-            // TODO: make collision check with borders
-            // if(tempB[i].x + Block.SIZE == bottomBorder.y)
+        for (Block b1 : tempB) {
+            if (b1.y + Block.SIZE >= PlayManager.bottomY) {
+                bottomCollision = true;
+            }
         }
     }
 
@@ -155,10 +163,10 @@ public class SuperMino {
      */
     public void staticCollisionCheck() {
         //TODO: make a loop checking every grid space for collision with current piece
-        /*
-        for(int i = 0; i < game.staticBlocks.size(); i++){
-            int targetX = game.staticBlocks.get(i).x;
-            int targetY = game.staticBlocks.get(i).y;
+        
+        for(int i = 0; i < PlayManager.staticBlocks.size(); i++){
+            int targetX = PlayManager.staticBlocks.get(i).x;
+            int targetY = PlayManager.staticBlocks.get(i).y;
             
             // bottom collision
             for(int j = 0; j < b.length; j++){
@@ -180,7 +188,7 @@ public class SuperMino {
                     rightCollision = true;
                 }
             }
-        } */
+        } 
     }
 
     /**
