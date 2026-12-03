@@ -7,8 +7,8 @@ import javafx.scene.input.KeyEvent;
 public class KeyHandler implements EventHandler<KeyEvent>{
 
     public String keyPressed = "";
-    public boolean leftPressed = false, rightPressed = false, upPressed = false, downPressed = false;
-    public boolean spacePressed = false, cPressed = false, pausePressed = false;
+    public static boolean leftPressed = false, rightPressed = false, upPressed = false, downPressed = false;
+    public static boolean spacePressed = false, cPressed = false, pausePressed = false, gameStarted = false;
 
     @Override 
     public void handle(KeyEvent event){
@@ -28,12 +28,19 @@ public class KeyHandler implements EventHandler<KeyEvent>{
             keyPressed = "SPACE";
             spacePressed = true;
         }else if(event.getCode() == KeyCode.ESCAPE){
-            keyPressed = "ESCAPE";
-            pausePressed = true;
+            if(pausePressed){
+                pausePressed = false;
+            }
+            else if(!pausePressed){
+                pausePressed = true;
+            }
         }
         else if(event.getCode() == KeyCode.C){
             keyPressed = "C";
             cPressed = true;
+        }
+        else if(event.getCode() == KeyCode.ENTER){
+            gameStarted = true;
         }
         else{
             keyPressed = "";
@@ -43,7 +50,6 @@ public class KeyHandler implements EventHandler<KeyEvent>{
             downPressed = false;
             spacePressed = false; 
             cPressed = false; 
-            pausePressed = false;
         }
     }
 }
