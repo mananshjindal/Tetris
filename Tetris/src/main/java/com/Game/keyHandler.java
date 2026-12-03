@@ -1,14 +1,13 @@
 package com.Game;
 
-import java.util.HashSet;
 import javafx.event.EventHandler;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.Scene;
 
 public class KeyHandler implements EventHandler<KeyEvent>{
 
-    String keyPressed = "";
+    public String keyPressed = "";
+    
     @Override 
     public void handle(KeyEvent event){
         if(event.getCode() == KeyCode.LEFT){
