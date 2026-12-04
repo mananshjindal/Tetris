@@ -99,9 +99,37 @@ public class PlayManager {
 
     public void update(){
         // TODO: check if keyboard selects hold key and run code to hold the piece
+        if(KeyHandler.cPressed){
+            if(holdPerDrop == 0){
+                // checks if a piece is currently held
+                if(!pieceHeld){
+                    // if none are held, needs to make current piece the next piece
+                    holdMino = currentMino;
+                    currentMino = nextMino;
+                    nextMino = nextMino2;
+                    nextMino2 = pickMino();
+                    holdMino.setXY(holdMinoX, holdMinoY);
+                    currentMino.setXY(minoStartX, minoStartY);
+                    nextMino.setXY(nextMinoX, nextMinoY);
+                    nextMino2.setXY(nextMinoX, nextMino2Y);
+                }
+                else{
+                    // if one is held can just swap current and held
+                    tempMino = holdMino;
+                    holdMino = currentMino;
+                    currentMino = tempMino;
+                    holdMino.setXY(holdMinoX, holdMinoY);
+                    currentMino.setXY(minoStartX, minoStartY);
+                }
+                holdPerDrop ++;
+                pieceHeld = true;
+            }
+            KeyHandler.cPressed = false;
+        }
 
         if(!currentMino.active){
-            // put Mino in tatic blocks if not active
+            holdPerDrop = 1;// prevents players from resseting moves
+            // put Mino in static blocks if not active
             for(int i = 0; i < 4; i++){
             staticBlocks.add(currentMino.b[i]);
             }
@@ -113,6 +141,9 @@ public class PlayManager {
                 gameOver = true;
             }
 
+            
+            currentMino.deactivating = false; // reset deactivating for next piece
+            
             // replace current mino
             currentMino.deactivating = false;
             currentMino = nextMino;
