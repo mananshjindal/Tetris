@@ -105,7 +105,7 @@ public class PlayManager {
     }
 
     public void update() {
-        if(!KeyHandler.gameStarted || KeyHandler.pausePressed || gameOver){
+        if (!KeyHandler.gameStarted || KeyHandler.pausePressed || gameOver) {
             return;
         }
         if (KeyHandler.cPressed) {
@@ -167,59 +167,70 @@ public class PlayManager {
     }
 
     private void checkLineClear() {
-        // TODO: fix clearing issue
-        int x = leftX, y = topY;
-        int blockCount = 0, lineCount = 0;
-        while (x < rightX && y < bottomY) {
-            for (int i = 0; i < staticBlocks.size(); i++) {
-                if (staticBlocks.get(i).x == x && staticBlocks.get(i).y == y) {
-                    blockCount++;
+        int columns = WIDTH / Block.SIZE;
+        int lineCount = 0, levelAtClear = level;
+
+        // go top to bottom, after clearing a row everything above drops a row
+        int y = topY;
+        while (y < bottomY) {
+            // count every column in a row
+            boolean[] filled = new boolean[columns];
+            for (Block b : staticBlocks) {
+                if (b.y == y) {
+                    int col = (b.x - leftX) / Block.SIZE;
+                    if (col >= 0 && col < columns) {
+                        filled[col] = true;
+                    }
                 }
             }
-            x += Block.SIZE;
-
-            if (x == rightX) {
-                if (blockCount == 12) {
-                    for (int i = staticBlocks.size() - 1; i > -1; i--) {
-                        if (staticBlocks.get(i).y == y) {
-                            staticBlocks.remove(i);
-                        }
-                    }
-
-                    lineCount++;
-                    lines++;
-
-                    if (lines % 10 == 0) {
-                        level++;
-                        if (dropInterval > 1) {
-                            if (dropInterval > 10) {
-                                dropInterval -= 10;
-                            } else {
-                                dropInterval--;
-                            }
-                        }
-                    }
-
-                    for (int i = 0; i < staticBlocks.size(); i++) {
-                        if (staticBlocks.get(i).y < y) {
-                            staticBlocks.get(i).y += Block.SIZE;
-                        }
-
-                    }
-
-                    blockCount = 0;
-                    x = leftX;
-                    y += Block.SIZE;
+            boolean full = true;
+            for (boolean f : filled) {
+                if (!f) {
+                    full = false;
+                    break;
                 }
-
             }
 
-            if (lineCount > 0) {
-                int singleLineScore = 10 * level;
-                score += singleLineScore * lineCount;
+            if (!full) {
+                y += Block.SIZE;
+                continue; // <-- skip the clearing code for non-full rows
             }
+
+            // remove every block in full row (backwards so indexes don't shift under us)
+            final int rowY = y;
+            for (int i = staticBlocks.size() - 1; i >= 0; i--) {
+                if (staticBlocks.get(i).y == rowY) {
+                    staticBlocks.remove(i);
+                }
+            }
+
+            // drop everything above
+            for (Block b : staticBlocks) {
+                if (b.y < rowY) {
+                    b.y += Block.SIZE;
+                }
+            }
+
+            lineCount++;
+            lines++;
+
+            if (lines % 10 == 0) {
+                level++;
+                if (dropInterval > 1) {
+                    if (dropInterval > 10) {
+                        dropInterval -= 10;
+                    } else {
+                        dropInterval--;
+                    }
+                }
+            }
+            // y is not advanced: the row that just dropped into this spot gets re-checked
         }
 
+        // score once, after all rows are cleared
+        if (lineCount > 0) {
+            score += 10 * levelAtClear * lineCount;
+        }
     }
 
     // easy color handler for draw
