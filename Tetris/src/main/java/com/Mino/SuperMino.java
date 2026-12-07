@@ -100,7 +100,7 @@ public class SuperMino {
         // checks border collisions
         // left wall
         for (Block b1 : b) {
-            if (b1.x + Block.SIZE == PlayManager.leftX) {
+            if (b1.x == PlayManager.leftX) {
                 leftCollision = true;
             }
         }
@@ -165,7 +165,8 @@ public class SuperMino {
     public void staticCollisionCheck() {
         //TODO: make a loop checking every grid space for collision with current piece
         
-        for(int i = 0; i < PlayManager.staticBlocks.size(); i++){
+        for(int i = 0; i < PlayManager.staticBlocks.size(); i++)
+            {
             int targetX = PlayManager.staticBlocks.get(i).x;
             int targetY = PlayManager.staticBlocks.get(i).y;
             
@@ -220,40 +221,65 @@ public class SuperMino {
             deactivating();
         }
 
-    
         checkMovementCollision(); // initial check for collisions before moving piece
-        if(leftCollision && KeyHandler.keyPressed == "LEFT" ){
+        
+        if(!leftCollision && KeyHandler.keyPressed.equals("LEFT") ){
             b[0].x -= Block.SIZE;
             b[1].x -= Block.SIZE;
             b[2].x -= Block.SIZE;
             b[3].x -= Block.SIZE;
-
+            KeyHandler.keyPressed = "";
         }
-        else if(rightCollision && KeyHandler.keyPressed == "RIGHT" ){
+        else if(!rightCollision && KeyHandler.keyPressed.equals("RIGHT")  ){
             b[0].x += Block.SIZE;
             b[1].x += Block.SIZE;
             b[2].x += Block.SIZE;
             b[3].x += Block.SIZE;
+            KeyHandler.keyPressed = "";
         }
-        else if(bottomCollision && KeyHandler.keyPressed == "DOWN" ){
-            b[0].y += Block.SIZE;
-            b[1].y += Block.SIZE;
-            b[2].y += Block.SIZE;
-            b[3].y += Block.SIZE;
+        else if(KeyHandler.keyPressed.equals("DOWN") ){
+            if(!bottomCollision){
+                b[0].y += Block.SIZE;
+                b[1].y += Block.SIZE;
+                b[2].y += Block.SIZE;
+                b[3].y += Block.SIZE;
+                KeyHandler.keyPressed = "";
+                // if bottom colliding start deactivating
+                // otherwise- DOWN- move all blocks one space down(reset drop counter as well)
+                // lower piece if drop counter = drop interval
+                // TODO
+
+                 
+            }
         }
-        // move the tetronimo
-        // UP- rotate the piece clockwise
-        // TODO: make rotation code
-        // refresh collision tags before moving piece
-        // LEFT- move all blocks one space to the left
-        // TODO: make block movement code
-        // RIGHT- move all blocks one space to the right
-        // TODO: make block movement code
-        // check bottom collision
-        // if bottom colliding start deactivating
-        // otherwise- DOWN- move all blocks one space down(reset drop counter as well)
-        // lower piece if drop counter = drop interval
+            else if(KeyHandler.keyPressed.equals("UP") ){
+            /**
+             * store the next direction state of var
+             */
+            int nextDirection = (direction % 4) + 1; 
+            updateXY(nextDirection); //automatically checjs for collisions and updates the piece if there are none
+        }
         // SPACE- move all blocks down until they hit something
+        else if(KeyHandler.keyPressed.equals("SPACE") ){
+            // loop to start moving the piece down until it hits something
+            checkMovementCollision();
+            while(bottomCollision == false){
+                b[0].y += Block.SIZE;
+                b[1].y += Block.SIZE;
+                b[2].y += Block.SIZE;
+                b[3].y += Block.SIZE;
+                checkMovementCollision();
+            }
+        }
+        else{
+             //deactivates the piece if it has landed, old comment. not sure what goes here
+            }
+        
+
+        // UP- rotate the piece clockwise        
+    
+     
+      
     }
 
     /**
