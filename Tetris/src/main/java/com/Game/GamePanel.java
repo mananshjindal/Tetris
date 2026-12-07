@@ -82,7 +82,8 @@ public class GamePanel extends Canvas {
         gc = getGraphicsContext2D();
 
         // clear the actual window area
-        gc.clearRect(0, 0, getWidth(), getHeight());
+        gc.setFill(Color.BLACK);
+        gc.fillRect(0, 0, getWidth(), getHeight());
         // save the unscalled state
         gc.save();
 
