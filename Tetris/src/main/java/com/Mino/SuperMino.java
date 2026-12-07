@@ -249,7 +249,8 @@ public class SuperMino {
 
                  
             }
-                else if(KeyHandler.keyPressed.equals("UP") ){
+        }
+            else if(KeyHandler.keyPressed.equals("UP") ){
             /**
              * store the next direction state of var
              */
@@ -271,7 +272,7 @@ public class SuperMino {
         else{
              //deactivates the piece if it has landed, old comment. not sure what goes here
             }
-        }
+        
 
         // UP- rotate the piece clockwise        
     
