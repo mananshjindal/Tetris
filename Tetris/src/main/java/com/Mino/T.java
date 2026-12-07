@@ -31,8 +31,8 @@ public class T extends SuperMino {
         b[1].x = b[0].x - Block.SIZE;
         b[1].y = b[0].y;
         // b[2] goes to the right of pivot
-        b[2].x = b[0].x;
-        b[2].y = b[0].y + Block.SIZE;
+        b[2].x = b[0].x + Block.SIZE;
+        b[2].y = b[0].y;
         // b[3] goes above the pivot
         b[3].x = b[0].x;
         b[3].y = b[0].y - Block.SIZE;

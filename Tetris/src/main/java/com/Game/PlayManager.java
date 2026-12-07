@@ -163,6 +163,7 @@ public class PlayManager {
     }
 
     private void checkLineClear() {
+        // TODO: fix clearing issue
         int x = leftX, y = topY;
         int blockCount = 0, lineCount = 0;
         while (x < rightX && y < bottomY) {
