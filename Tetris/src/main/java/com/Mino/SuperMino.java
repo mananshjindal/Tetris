@@ -220,6 +220,16 @@ public class SuperMino {
             deactivating();
         }
 
+        if (KeyHandler.keyPressed.equals("UP")) {
+            switch(direction){
+                case 1 -> getDirection2();
+                case 2 -> getDirection3();
+                case 3 -> getDirection4();
+                case 4 -> getDirection1();
+            }
+            KeyHandler.keyPressed = "";
+        }
+
         checkMovementCollision(); // initial check for collisions before moving piece
 
         if (!leftCollision && KeyHandler.keyPressed.equals("LEFT")) {
@@ -234,38 +244,39 @@ public class SuperMino {
             b[2].x += Block.SIZE;
             b[3].x += Block.SIZE;
             KeyHandler.keyPressed = "";
-        } else if (KeyHandler.keyPressed.equals("DOWN")) {
-            if (!bottomCollision) {
-                b[0].y += Block.SIZE;
-                b[1].y += Block.SIZE;
-                b[2].y += Block.SIZE;
-                b[3].y += Block.SIZE;
+        } 
+        if(bottomCollision){
+            deactivating = true;
+            PlayManager.holdPerDrop = 1;
+        }
+        else{
+            if(KeyHandler.keyPressed.equals("DOWN")){
+                for(Block b1 : b){
+                    b1.y += Block.SIZE;
+                }
+                autoDropCounter = 0;
                 KeyHandler.keyPressed = "";
-                // if bottom colliding start deactivating
-                // otherwise- DOWN- move all blocks one space down(reset drop counter as well)
-                // lower piece if drop counter = drop interval
-                // TODO
-
             }
-        } else if (KeyHandler.keyPressed.equals("UP")) {
-            /**
-             * store the next direction state of var
-             */
-            int nextDirection = (direction % 4) + 1;
-            updateXY(nextDirection); //automatically checjs for collisions and updates the piece if there are none
-        } // SPACE- move all blocks down until they hit something
-        else if (KeyHandler.keyPressed.equals("SPACE")) {
+        }
+
+        autoDropCounter++;
+        if (autoDropCounter == PlayManager.dropInterval) {
+            for (Block b1 : b) {
+                b1.y += Block.SIZE;
+            }
+            autoDropCounter = 0;
+        }
+        if (KeyHandler.keyPressed.equals("SPACE")) {
             // loop to start moving the piece down until it hits something
             checkMovementCollision();
             while (bottomCollision == false) {
-                b[0].y += Block.SIZE;
-                b[1].y += Block.SIZE;
-                b[2].y += Block.SIZE;
-                b[3].y += Block.SIZE;
+                for (Block b1 : b) {
+                    b1.y += Block.SIZE;
+                }
                 checkMovementCollision();
             }
-        } else {
-            //deactivates the piece if it has landed, old comment. not sure what goes here
+            deactivating = true;
+            KeyHandler.keyPressed = "";
         }
 
         // UP- rotate the piece clockwise        
