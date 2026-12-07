@@ -163,6 +163,57 @@ public class PlayManager {
     }
 
     private void checkLineClear() {
+        int x = leftX, y = topY;
+        int blockCount = 0, lineCount = 0;
+        while (x < rightX && y < bottomY) {
+            for (int i = 0; i < staticBlocks.size(); i++) {
+                if (staticBlocks.get(i).x == x && staticBlocks.get(i).y == y) {
+                    blockCount++;
+                }
+            }
+            x += Block.SIZE;
+
+            if (x == rightX) {
+                if (blockCount == 12) {
+                    for (int i = staticBlocks.size() - 1; i > -1; i--) {
+                        if (staticBlocks.get(i).y == y) {
+                            staticBlocks.remove(i);
+                        }
+                    }
+
+                    lineCount++;
+                    lines++;
+
+                    if (lines % 10 == 0) {
+                        level++;
+                        if (dropInterval > 1) {
+                            if (dropInterval > 10) {
+                                dropInterval -= 10;
+                            } else {
+                                dropInterval--;
+                            }
+                        }
+                    }
+
+                    for (int i = 0; i < staticBlocks.size(); i++) {
+                        if (staticBlocks.get(i).y < y) {
+                            staticBlocks.get(i).y += Block.SIZE;
+                        }
+
+                    }
+
+                    blockCount = 0;
+                    x = leftX;
+                    y += Block.SIZE;
+                }
+
+            }
+
+            if (lineCount > 0) {
+                int singleLineScore = 10 * level;
+                score += singleLineScore * lineCount;
+            }
+        }
 
     }
 
