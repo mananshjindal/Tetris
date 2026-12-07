@@ -100,7 +100,7 @@ public class SuperMino {
         // checks border collisions
         // left wall
         for (Block b1 : b) {
-            if (b1.x + Block.SIZE == PlayManager.leftX) {
+            if (b1.x == PlayManager.leftX) {
                 leftCollision = true;
             }
         }
@@ -228,13 +228,14 @@ public class SuperMino {
             b[1].x -= Block.SIZE;
             b[2].x -= Block.SIZE;
             b[3].x -= Block.SIZE;
-
+            KeyHandler.keyPressed = "";
         }
         else if(!rightCollision && KeyHandler.keyPressed.equals("RIGHT")  ){
             b[0].x += Block.SIZE;
             b[1].x += Block.SIZE;
             b[2].x += Block.SIZE;
             b[3].x += Block.SIZE;
+            KeyHandler.keyPressed = "";
         }
         else if(KeyHandler.keyPressed.equals("DOWN") ){
             if(!bottomCollision){
@@ -242,6 +243,7 @@ public class SuperMino {
                 b[1].y += Block.SIZE;
                 b[2].y += Block.SIZE;
                 b[3].y += Block.SIZE;
+                KeyHandler.keyPressed = "";
                 // if bottom colliding start deactivating
                 // otherwise- DOWN- move all blocks one space down(reset drop counter as well)
                 // lower piece if drop counter = drop interval
