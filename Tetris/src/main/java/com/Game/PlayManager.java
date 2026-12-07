@@ -39,7 +39,7 @@ public class PlayManager {
 
     // game functions
     public static int dropInterval = 60;
-    boolean gameOver = false, pieceHeld = false;
+    public static boolean gameOver = false, pieceHeld = false;
     public static int holdPerDrop = 0;
     Random rand = new Random(System.currentTimeMillis());
 
@@ -105,6 +105,9 @@ public class PlayManager {
     }
 
     public void update() {
+        if(!KeyHandler.gameStarted || KeyHandler.pausePressed || gameOver){
+            return;
+        }
         if (KeyHandler.cPressed) {
             if (holdPerDrop == 0) {
                 // checks if a piece is currently held

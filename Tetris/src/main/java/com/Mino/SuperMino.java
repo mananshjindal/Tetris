@@ -264,8 +264,11 @@ public class SuperMino {
 
         autoDropCounter++;
         if (autoDropCounter == PlayManager.dropInterval) {
-            for (Block b1 : b) {
-                b1.y += Block.SIZE;
+            checkMovementCollision();
+            if (!bottomCollision) {
+                for (Block b1 : b) {
+                    b1.y += Block.SIZE;
+                }
             }
             autoDropCounter = 0;
         }
