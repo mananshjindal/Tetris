@@ -221,11 +221,15 @@ public class SuperMino {
         }
 
         if (KeyHandler.keyPressed.equals("UP")) {
-            switch(direction){
-                case 1 -> getDirection2();
-                case 2 -> getDirection3();
-                case 3 -> getDirection4();
-                case 4 -> getDirection1();
+            switch (direction) {
+                case 1 ->
+                    getDirection2();
+                case 2 ->
+                    getDirection3();
+                case 3 ->
+                    getDirection4();
+                case 4 ->
+                    getDirection1();
             }
             KeyHandler.keyPressed = "";
         }
@@ -244,14 +248,13 @@ public class SuperMino {
             b[2].x += Block.SIZE;
             b[3].x += Block.SIZE;
             KeyHandler.keyPressed = "";
-        } 
-        if(bottomCollision){
+        }
+        if (bottomCollision) {
             deactivating = true;
             PlayManager.holdPerDrop = 1;
-        }
-        else{
-            if(KeyHandler.keyPressed.equals("DOWN")){
-                for(Block b1 : b){
+        } else {
+            if (KeyHandler.keyPressed.equals("DOWN")) {
+                for (Block b1 : b) {
                     b1.y += Block.SIZE;
                 }
                 autoDropCounter = 0;
@@ -276,6 +279,7 @@ public class SuperMino {
                 checkMovementCollision();
             }
             deactivating = true;
+            autoDropCounter = 0;
             KeyHandler.keyPressed = "";
         }
 
