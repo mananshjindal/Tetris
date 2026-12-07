@@ -251,7 +251,7 @@ public class SuperMino {
         }
         if (bottomCollision) {
             deactivating = true;
-            PlayManager.holdPerDrop = 1;
+            PlayManager.holdPerDrop = 0;
         } else {
             if (KeyHandler.keyPressed.equals("DOWN")) {
                 for (Block b1 : b) {

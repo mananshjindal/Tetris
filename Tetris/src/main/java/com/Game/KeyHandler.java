@@ -21,7 +21,7 @@ public class KeyHandler implements EventHandler<KeyEvent>{
             keyPressed = "UP";
         } else if(event.getCode() == KeyCode.SPACE){
             keyPressed = "SPACE";
-        }else if(event.getCode() == KeyCode.ESCAPE){
+        }else if(event.getCode() == KeyCode.ESCAPE && gameStarted){
             if(pausePressed){
                 pausePressed = false;
             }

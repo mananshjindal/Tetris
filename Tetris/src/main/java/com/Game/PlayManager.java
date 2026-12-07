@@ -156,6 +156,7 @@ public class PlayManager {
             nextMino2 = pickMino();
             nextMino2.setXY(nextMinoX, nextMino2Y);
 
+            holdPerDrop = 0;
             checkLineClear();
         } else {
             currentMino.update();
