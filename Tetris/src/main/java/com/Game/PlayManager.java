@@ -14,6 +14,7 @@ import com.Mino.T;
 import com.Mino.Z;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
@@ -42,6 +43,8 @@ public class PlayManager {
     public static boolean gameOver = false, pieceHeld = false;
     public static int holdPerDrop = 0;
     Random rand = new Random(System.currentTimeMillis());
+
+    private Image gameOverImage;
 
     // score
     public int score = 0, lines = 0, level = 1;
@@ -86,6 +89,9 @@ public class PlayManager {
         holdMino = new Line();
         holdMino.setXY(holdMinoX, holdMinoY);
 
+        gameOverImage = new Image(
+                getClass().getResourceAsStream("/com/resources/kawaii_mason_gallows.png"),
+                GamePanel.WIDTH, GamePanel.HEIGHT, true, true);
     }
 
     private SuperMino pickMino() {
@@ -309,40 +315,7 @@ public class PlayManager {
 
             // game over screen
             if (gameOver) {
-                Text gOver = new Text("GAME OVER");
-                gOver.setFont(new Font("Times New Roman", 30));
-
-                x = leftX + (WIDTH / 2) - 100;
-                y = topY + (HEIGHT / 2) + 5;
-
-                setColor(gc, Color.BLACK);
-                gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
-
-                setColor(gc, Color.YELLOW);
-                gc.fillText(gOver.getText(), x, y);
-                gc.strokeText(gOver.getText(), x, y);
-
-                gOver = new Text("PRESS ENTER");                
-                gOver.setFont(new Font("Times New Roman", 30));
-                
-                y += 45;
-                setColor(gc, Color.BLACK);
-                gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
-
-                setColor(gc, Color.YELLOW);
-                gc.fillText(gOver.getText(), x, y);
-                gc.strokeText(gOver.getText(), x, y);
-
-                gOver = new Text("TO PLAY AGAIN");
-                gOver.setFont(new Font("Times New Roman", 30));
-                x -= 15;
-                y += 30;
-                setColor(gc, Color.BLACK);
-                gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
-
-                setColor(gc, Color.YELLOW);
-                gc.fillText(gOver.getText(), x, y);
-                gc.strokeText(gOver.getText(), x, y);
+                gameOver(gc);
             }
         }
     }
@@ -451,5 +424,49 @@ public class PlayManager {
         y += 40;
         x += 100;
         gc.fillText("HOLD", x, y);
+    }
+
+    // game over helper
+    private void gameOver(GraphicsContext gc) {
+
+        double imgX = (GamePanel.WIDTH - gameOverImage.getWidth()) / 2;
+        double imgY = (GamePanel.HEIGHT - gameOverImage.getHeight()) / 2;
+        gc.drawImage(gameOverImage, imgX, imgY);
+
+        /*Text gOver = new Text("GAME OVER");
+        gOver.setFont(new Font("Times New Roman", 30));
+
+        int x = leftX + (WIDTH / 2) - 100;
+        int y = topY + (HEIGHT / 2) + 5;
+
+        setColor(gc, Color.BLACK);
+        gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
+
+        setColor(gc, Color.YELLOW);
+        gc.fillText(gOver.getText(), x, y);
+        gc.strokeText(gOver.getText(), x, y);
+
+        gOver = new Text("PRESS ENTER");                
+        gOver.setFont(new Font("Times New Roman", 30));
+        
+        y += 45;
+        setColor(gc, Color.BLACK);
+        gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
+
+        setColor(gc, Color.YELLOW);
+        gc.fillText(gOver.getText(), x, y);
+        gc.strokeText(gOver.getText(), x, y);
+
+        gOver = new Text("TO PLAY AGAIN");
+        gOver.setFont(new Font("Times New Roman", 30));
+        x -= 15;
+        y += 30;
+        setColor(gc, Color.BLACK);
+        gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
+
+        setColor(gc, Color.YELLOW);
+        gc.fillText(gOver.getText(), x, y);
+        gc.strokeText(gOver.getText(), x, y);
+         */
     }
 }
