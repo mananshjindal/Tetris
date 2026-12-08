@@ -294,20 +294,6 @@ public class PlayManager {
             drawNext(gc);
             drawHeld(gc);
 
-            if (KeyHandler.pausePressed) {
-                Text paused = new Text("GAME PAUSED");
-                paused.setFont(new Font("Times New Roman", 30));
-
-                x = leftX + (WIDTH / 2) - 100;
-                y = topY + (HEIGHT / 2) + 10;
-                setColor(gc, Color.BLACK);
-                gc.fillRect(x - 5, y - 25, paused.getLayoutBounds().getWidth() + 10, paused.getLayoutBounds().getHeight());
-
-                setColor(gc, Color.YELLOW);
-                gc.fillText("GAME PAUSED", x, y);
-                gc.strokeText("GAME PAUSED", x, y);
-            }
-
             // draw pieces
             if (currentMino != null) {
                 currentMino.draw(gc);
@@ -320,6 +306,20 @@ public class PlayManager {
 
             for (int i = 0; i < staticBlocks.size(); i++) {
                 staticBlocks.get(i).draw(gc);
+            }
+
+            if (KeyHandler.pausePressed) {
+                Text paused = new Text("GAME PAUSED");
+                paused.setFont(new Font("Times New Roman", 30));
+
+                x = leftX + (WIDTH / 2) - 100;
+                y = topY + (HEIGHT / 2) + 10;
+                setColor(gc, Color.BLACK);
+                gc.fillRect(x - 5, y - 25, paused.getLayoutBounds().getWidth() + 10, paused.getLayoutBounds().getHeight());
+
+                setColor(gc, Color.YELLOW);
+                gc.fillText("GAME PAUSED", x, y);
+                gc.strokeText("GAME PAUSED", x, y);
             }
 
             // game over screen
