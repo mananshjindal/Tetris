@@ -89,9 +89,18 @@ public class PlayManager {
         holdMino = new Line();
         holdMino.setXY(holdMinoX, holdMinoY);
 
-        gameOverImage = new Image(
-                getClass().getResourceAsStream("/com/resources/kawaii_mason_gallows.png"),
-                GamePanel.WIDTH, GamePanel.HEIGHT, true, true);
+        int i = rand.nextInt(3);
+        switch (i) {
+            case 0 -> gameOverImage = new Image(
+                        getClass().getResourceAsStream("/com/resources/mason_annoyed.png"),
+                        GamePanel.WIDTH, GamePanel.HEIGHT, true, true);
+            case 1 -> gameOverImage = new Image(
+                        getClass().getResourceAsStream("/com/resources/kawaii_mason_gallows.png"),
+                        GamePanel.WIDTH, GamePanel.HEIGHT, true, true);
+            case 2 -> gameOverImage = new Image(
+                        getClass().getResourceAsStream("/com/resources/mason_hydrated.png"),
+                        GamePanel.WIDTH, GamePanel.HEIGHT, true, true);
+        }
     }
 
     private SuperMino pickMino() {
