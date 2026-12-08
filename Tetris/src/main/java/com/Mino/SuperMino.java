@@ -134,26 +134,27 @@ public class SuperMino {
         staticCollisionCheck();
 
         // checks border collisions
-        // left wall
         for (Block b1 : tempB) {
+            // left wall
             if (b1.x - Block.SIZE <= PlayManager.leftX) {
                 leftCollision = true;
             }
-        }
-
-        // right wall
-        for (Block b1 : tempB) {
+            // right wall
             if (b1.x + Block.SIZE >= PlayManager.rightX) {
                 rightCollision = true;
             }
-        }
-
-        // floor
-        for (Block b1 : tempB) {
+            // floor
             if (b1.y + Block.SIZE >= PlayManager.bottomY) {
                 bottomCollision = true;
             }
+
+            for(Block s : PlayManager.staticBlocks){
+                if(s.x == b1.x && s.y == b1.y){
+                    bottomCollision = true;
+                }
+            }
         }
+
     }
 
     /**
