@@ -54,20 +54,38 @@ public class SuperMino {
      *
      * @param direction
      */
-    public void updateXY(int direction) {
-        checkRotationCollision();
+    public void rotate(int direction) {
+        // if the rotte shape doesnt fit will try to nudge it sideways
+        int[] kick = {0, 1, -1, 2, -2};
 
-        // checks if it will hit a wall or the bottom
-        if (!leftCollision && !rightCollision && !bottomCollision) {
-            // updates new shape rotation state
-            this.direction = direction;
+        for(int k : kick){
+            int dx = k * Block.SIZE;
 
-            // coppies the ghost shapes state
-            for (int i = 0; i < b.length; i++) {
-                b[i].x = tempB[i].x;
-                b[i].y = tempB[i].y;
+            for(Block b : tempB){
+                b.x += dx;
+            }
+
+            checkRotationCollision();
+
+            // checks if it will hit a wall or the bottom
+            if (!leftCollision && !rightCollision && !bottomCollision) {
+                // updates new shape rotation state
+                this.direction = direction;
+
+                // coppies the ghost shapes state
+                for (int i = 0; i < b.length; i++) {
+                    b[i].x = tempB[i].x;
+                    b[i].y = tempB[i].y;
+                }
+            return;
+            }
+
+            // doesnt fit- undo shft and try again
+            for(Block b : tempB){
+                b.x -= dx;
             }
         }
+        
     }
 
     // 4 rotation states to be filled by each subclass
@@ -164,8 +182,6 @@ public class SuperMino {
      * is directly to its right
      */
     public void staticCollisionCheck() {
-        //TODO: make a loop checking every grid space for collision with current piece
-
         for (int i = 0; i < PlayManager.staticBlocks.size(); i++) {
             int targetX = PlayManager.staticBlocks.get(i).x;
             int targetY = PlayManager.staticBlocks.get(i).y;

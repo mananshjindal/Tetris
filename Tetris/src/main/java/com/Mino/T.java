@@ -57,7 +57,7 @@ public class T extends SuperMino {
         tempB[3].y = b[0].y - Block.SIZE;
 
         // check for collisions, and if there are none copy tempB into b and set direction
-        updateXY(1);
+        rotate(1);
     }
 
     // builds rotation state 2 of 4
@@ -80,7 +80,7 @@ public class T extends SuperMino {
         tempB[3].y = b[0].y;
 
         // check for collisions, and if there are none copy tempB into b and set direction
-        updateXY(2);
+        rotate(2);
     }
 
     // builds rotation state 1 of 4
@@ -102,7 +102,7 @@ public class T extends SuperMino {
         tempB[3].y = b[0].y + Block.SIZE;
 
         // check for collisions, and if there are none copy tempB into b and set direction
-        updateXY(3);
+        rotate(3);
     }
 
     // builds rotation state 1 of 4
@@ -125,6 +125,6 @@ public class T extends SuperMino {
         tempB[3].y = b[0].y;
 
         // check for collisions, and if there are none copy tempB into b and set direction
-        updateXY(4);
+        rotate(4);
     }
 }
