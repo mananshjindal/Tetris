@@ -12,7 +12,7 @@ public class GamePanel extends Canvas {
     final int FPS = 60;
     GraphicsContext gc;
     AnimationTimer gameLoop;
-    PlayManager pm;
+    public static PlayManager pm;
 
     public GamePanel() {
         // set canvas size

@@ -47,6 +47,15 @@ public class PlayManager {
     public int score = 0, lines = 0, level = 1;
 
     public PlayManager() {
+        // reseting functions
+        staticBlocks.clear();
+        dropInterval = 60;
+        holdPerDrop = 0;
+        KeyHandler.gameStarted = false;
+        KeyHandler.pausePressed = false;
+        gameOver = false;
+        KeyHandler.clearInput();
+
         // play area frame
         leftX = (GamePanel.WIDTH / 2) - (WIDTH / 2);
         rightX = leftX + WIDTH;
@@ -304,13 +313,36 @@ public class PlayManager {
                 gOver.setFont(new Font("Times New Roman", 30));
 
                 x = leftX + (WIDTH / 2) - 100;
-                y = topY + (HEIGHT / 2) + 10;
+                y = topY + (HEIGHT / 2) + 5;
+
                 setColor(gc, Color.BLACK);
                 gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
 
                 setColor(gc, Color.YELLOW);
-                gc.fillText("GAME OVER", x, y);
-                gc.strokeText("GAME OVER", x, y);
+                gc.fillText(gOver.getText(), x, y);
+                gc.strokeText(gOver.getText(), x, y);
+
+                gOver = new Text("PRESS ENTER");                
+                gOver.setFont(new Font("Times New Roman", 30));
+                
+                y += 45;
+                setColor(gc, Color.BLACK);
+                gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
+
+                setColor(gc, Color.YELLOW);
+                gc.fillText(gOver.getText(), x, y);
+                gc.strokeText(gOver.getText(), x, y);
+
+                gOver = new Text("TO PLAY AGAIN");
+                gOver.setFont(new Font("Times New Roman", 30));
+                x -= 15;
+                y += 30;
+                setColor(gc, Color.BLACK);
+                gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
+
+                setColor(gc, Color.YELLOW);
+                gc.fillText(gOver.getText(), x, y);
+                gc.strokeText(gOver.getText(), x, y);
             }
         }
     }

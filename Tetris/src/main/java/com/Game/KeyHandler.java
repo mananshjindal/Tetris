@@ -16,6 +16,10 @@ public class KeyHandler implements EventHandler<KeyEvent> {
                 gameStarted = true;
                 clearInput();
             }
+            if(PlayManager.gameOver){
+                GamePanel.pm = new PlayManager();
+                clearInput();
+            }
             return;
         } else if (event.getCode() == KeyCode.ESCAPE) {
             if (gameStarted && !PlayManager.gameOver) {
