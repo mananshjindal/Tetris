@@ -437,45 +437,51 @@ public class PlayManager {
 
     // game over helper
     private void gameOver(GraphicsContext gc) {
+        try{
+            if(gameOverImage.isError()){
+                throw gameOverImage.getException();
+            }
+            
+            double imgX = (GamePanel.WIDTH - gameOverImage.getWidth()) / 2;
+            double imgY = (GamePanel.HEIGHT - gameOverImage.getHeight()) / 2;
+            gc.drawImage(gameOverImage, imgX, imgY);
 
-        double imgX = (GamePanel.WIDTH - gameOverImage.getWidth()) / 2;
-        double imgY = (GamePanel.HEIGHT - gameOverImage.getHeight()) / 2;
-        gc.drawImage(gameOverImage, imgX, imgY);
+        }
+        catch(Exception e){
+            Text gOver = new Text("GAME OVER");
+            gOver.setFont(new Font("Times New Roman", 30));
 
-        /*Text gOver = new Text("GAME OVER");
-        gOver.setFont(new Font("Times New Roman", 30));
+            int x = leftX + (WIDTH / 2) - 100;
+            int y = topY + (HEIGHT / 2) + 5;
 
-        int x = leftX + (WIDTH / 2) - 100;
-        int y = topY + (HEIGHT / 2) + 5;
+            setColor(gc, Color.BLACK);
+            gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
 
-        setColor(gc, Color.BLACK);
-        gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
+            setColor(gc, Color.YELLOW);
+            gc.fillText(gOver.getText(), x, y);
+            gc.strokeText(gOver.getText(), x, y);
 
-        setColor(gc, Color.YELLOW);
-        gc.fillText(gOver.getText(), x, y);
-        gc.strokeText(gOver.getText(), x, y);
+            gOver = new Text("PRESS ENTER");                
+            gOver.setFont(new Font("Times New Roman", 30));
+            
+            y += 45;
+            setColor(gc, Color.BLACK);
+            gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
 
-        gOver = new Text("PRESS ENTER");                
-        gOver.setFont(new Font("Times New Roman", 30));
-        
-        y += 45;
-        setColor(gc, Color.BLACK);
-        gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
+            setColor(gc, Color.YELLOW);
+            gc.fillText(gOver.getText(), x, y);
+            gc.strokeText(gOver.getText(), x, y);
 
-        setColor(gc, Color.YELLOW);
-        gc.fillText(gOver.getText(), x, y);
-        gc.strokeText(gOver.getText(), x, y);
+            gOver = new Text("TO PLAY AGAIN");
+            gOver.setFont(new Font("Times New Roman", 30));
+            x -= 15;
+            y += 30;
+            setColor(gc, Color.BLACK);
+            gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
 
-        gOver = new Text("TO PLAY AGAIN");
-        gOver.setFont(new Font("Times New Roman", 30));
-        x -= 15;
-        y += 30;
-        setColor(gc, Color.BLACK);
-        gc.fillRect(x - 5, y - 25, gOver.getLayoutBounds().getWidth() + 10, gOver.getLayoutBounds().getHeight());
-
-        setColor(gc, Color.YELLOW);
-        gc.fillText(gOver.getText(), x, y);
-        gc.strokeText(gOver.getText(), x, y);
-         */
+            setColor(gc, Color.YELLOW);
+            gc.fillText(gOver.getText(), x, y);
+            gc.strokeText(gOver.getText(), x, y);
+        }
     }
 }
